@@ -24,6 +24,13 @@
         <p class="auth-hint">Demo account: <code>demo@propflow.io</code> / <code>demo1234</code></p>
       </form>
       <form id="signup-form" class="auth-form hidden">
+        <label>I am a…</label>
+        <div class="role-picker" id="role-picker">
+          <div class="role-opt selected" data-role="buyer">🔍<b>Buyer</b><small>Find a home</small></div>
+          <div class="role-opt" data-role="owner">🔑<b>Owner</b><small>Sell my property</small></div>
+          <div class="role-opt" data-role="agency">🏢<b>Agency</b><small>List &amp; market many</small></div>
+        </div>
+        <input type="hidden" name="role" value="buyer" id="role-input">
         <label>Full name <input type="text" name="name" required placeholder="Jane Agent"></label>
         <label>Brokerage / company <input type="text" name="company" placeholder="Acme Realty"></label>
         <label>Email <input type="email" name="email" required placeholder="you@example.com"></label>
@@ -39,12 +46,16 @@
     <aside class="sidebar">
       <div class="sidebar-logo">🏡 <span>Prop<b>Flow</b></span></div>
       <nav class="sidebar-nav">
-        <a href="#/dashboard" data-route="dashboard">📊 Dashboard</a>
-        <a href="#/properties" data-route="properties">🏠 Properties</a>
-        <a href="#/composer" data-route="composer">🚀 Post Composer</a>
-        <a href="#/templates" data-route="templates">🎨 Templates</a>
-        <a href="#/accounts" data-route="accounts">🔗 Social Accounts</a>
-        <a href="#/posts" data-route="posts">🕓 Post History</a>
+        <a href="#/dashboard" data-route="dashboard" data-roles="agency,owner">📊 Dashboard</a>
+        <a href="#/properties" data-route="properties" data-roles="agency,owner">🏠 Properties</a>
+        <a href="#/composer" data-route="composer" data-roles="agency,owner">🚀 Post Composer</a>
+        <a href="#/templates" data-route="templates" data-roles="agency,owner">🎨 Templates</a>
+        <a href="#/accounts" data-route="accounts" data-roles="agency,owner">🔗 Social Accounts</a>
+        <a href="#/posts" data-route="posts" data-roles="agency,owner">🕓 Post History</a>
+        <a href="#/market" data-route="market" data-roles="agency,owner,buyer">🛒 Marketplace</a>
+        <a href="#/favorites" data-route="favorites" data-roles="buyer">❤️ Favorites</a>
+        <a href="#/insights" data-route="insights" data-roles="agency,owner,buyer">🧠 My Insights</a>
+        <a href="#/leads" data-route="leads" data-roles="agency,owner">🔥 Live Leads</a>
       </nav>
       <div class="sidebar-footer">
         <div id="user-chip" class="user-chip"></div>

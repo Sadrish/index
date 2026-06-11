@@ -14,6 +14,19 @@ const PLATFORM_META = {
   linkedin:  { name: 'LinkedIn',  ico: 'in', color: '#0a66c2', limit: 3000 }
 };
 
+const ROLE_META = {
+  agency: { label: 'Agency', icon: '🏢' },
+  owner: { label: 'Owner', icon: '🔑' },
+  buyer: { label: 'Buyer', icon: '🔍' }
+};
+const TEMP_ICON = { hot: '🔥', warm: '🌤', cool: '🧊', cold: '❄️' };
+const SIGNAL_LABEL = {
+  view_property: 'Property views', repeat_view: 'Repeat views', dwell: 'Time on listings',
+  search: 'Searches', filter_search: 'Filtered searches', favorite: 'Favorites',
+  inquiry: 'Inquiries', view_market: 'Market browsing', create_property: 'Listed properties',
+  update_property: 'Listing updates', social_post: 'Social posts', connect_account: 'Account setup'
+};
+
 const STATUS_BADGE = {
   'For Sale': 'badge-sale', 'Open House': 'badge-open',
   'Pending': 'badge-pending', 'Sold': 'badge-sold'
@@ -92,7 +105,13 @@ function showAuth() {
 function showApp() {
   $('#auth-screen').classList.add('hidden');
   $('#app-shell').classList.remove('hidden');
-  $('#user-chip').innerHTML = `<strong>${esc(state.user.name)}</strong><small>${esc(state.user.company || state.user.email)} · ${esc(state.user.plan)} plan</small>`;
+  const rm = ROLE_META[state.user.role] || ROLE_META.agency;
+  $('#user-chip').innerHTML = `<strong>${esc(state.user.name)}</strong>
+    <small>${rm.icon} ${rm.label} · ${esc(state.user.company || state.user.email)}</small>`;
+  $$('.sidebar-nav a').forEach(a => {
+    const roles = (a.dataset.roles || '').split(',');
+    a.classList.toggle('hidden', !roles.includes(state.user.role));
+  });
   route();
 }
 
@@ -121,12 +140,16 @@ function wireAuth() {
       await boot();
     } catch (err) { authError(err.message); }
   };
+  $$('#role-picker .role-opt').forEach(el => el.onclick = () => {
+    $$('#role-picker .role-opt').forEach(x => x.classList.toggle('selected', x === el));
+    $('#role-input').value = el.dataset.role;
+  });
   $('#signup-form').onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(e.target);
     try {
       await api('/auth/signup', 'POST', {
-        name: f.get('name'), company: f.get('company'),
+        name: f.get('name'), company: f.get('company'), role: f.get('role'),
         email: f.get('email'), password: f.get('password')
       });
       await boot();
@@ -147,16 +170,34 @@ const routes = {
   composer: renderComposer,
   templates: renderTemplates,
   accounts: renderAccounts,
-  posts: renderPosts
+  posts: renderPosts,
+  market: renderMarket,
+  favorites: renderFavorites,
+  insights: renderInsights,
+  leads: renderLeads
 };
 
-function currentRoute() {
-  const r = (location.hash || '#/dashboard').replace('#/', '').split('?')[0];
-  return routes[r] ? r : 'dashboard';
+const ROLE_ROUTES = {
+  agency: ['dashboard', 'properties', 'composer', 'templates', 'accounts', 'posts', 'market', 'insights', 'leads'],
+  owner: ['dashboard', 'properties', 'composer', 'templates', 'accounts', 'posts', 'market', 'insights', 'leads'],
+  buyer: ['market', 'favorites', 'insights']
+};
+
+function defaultRoute() {
+  return state.user && state.user.role === 'buyer' ? 'market' : 'dashboard';
 }
+
+function currentRoute() {
+  const r = (location.hash || '').replace('#/', '').split('?')[0] || defaultRoute();
+  const allowed = ROLE_ROUTES[state.user.role] || ROLE_ROUTES.agency;
+  return routes[r] && allowed.includes(r) ? r : defaultRoute();
+}
+
+let leadsTimer = null;
 
 async function route() {
   if (!state.user) return;
+  if (leadsTimer) { clearInterval(leadsTimer); leadsTimer = null; }
   const r = currentRoute();
   $$('.sidebar-nav a').forEach(a => a.classList.toggle('active', a.dataset.route === r));
   $('#main').innerHTML = '<div class="empty">Loading…</div>';
@@ -644,6 +685,271 @@ async function renderPosts() {
     await api('/posts/' + b.dataset.delpost, 'DELETE');
     renderPosts();
   });
+}
+
+/* ---------------- Marketplace ---------------- */
+
+function marketCard(p, opts = {}) {
+  return `
+    <div class="prop-card">
+      <button class="fav-btn" data-fav="${p.id}" title="Save to favorites">${p.favorited ? '❤️' : '🤍'}</button>
+      <img src="${esc(p.image_url) || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=60'}" alt="" loading="lazy">
+      <div class="prop-body">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="prop-price">${money(p.price)}</span>
+          ${opts.match != null ? `<span class="match-pill">${opts.match}% match</span>`
+            : `<span class="badge ${STATUS_BADGE[p.status] || 'badge-sale'}">${esc(p.status)}</span>`}
+        </div>
+        <div class="prop-title">${esc(p.title)}</div>
+        <div class="prop-addr">${esc(p.address)}, ${esc(p.city)}, ${esc(p.state)} ${esc(p.zip)}</div>
+        <div class="prop-meta">
+          <span>🛏 ${p.beds}</span><span>🛁 ${p.baths}</span><span>📐 ${Number(p.sqft).toLocaleString()} sqft</span>
+        </div>
+        <div class="lister-line">Listed by ${esc(p.lister_company || p.lister_name || '')}${p.lister_role === 'owner' ? ' (owner)' : ''}</div>
+        <div class="prop-actions">
+          <button class="btn btn-primary btn-sm" data-detail="${p.id}">View details</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function wireMarketCards(container, propsById, refresh) {
+  container.querySelectorAll('[data-fav]').forEach(b => b.onclick = async () => {
+    const p = propsById[b.dataset.fav];
+    try {
+      if (p.favorited) { await api('/favorites/' + p.id, 'DELETE'); p.favorited = 0; }
+      else { await api('/favorites/' + p.id, 'POST', {}); p.favorited = 1; toast('Saved to favorites ❤️', 'ok'); }
+      b.textContent = p.favorited ? '❤️' : '🤍';
+      if (refresh) refresh();
+    } catch (err) { toast(err.message, 'err'); }
+  });
+  container.querySelectorAll('[data-detail]').forEach(b => b.onclick = () =>
+    propertyDetailModal(propsById[b.dataset.detail]));
+}
+
+async function renderMarket(filters = {}) {
+  const qs = new URLSearchParams(Object.entries(filters).filter(([, v]) => v !== '' && v != null));
+  const listings = await api('/market' + (qs.toString() ? '?' + qs : ''));
+  const byId = Object.fromEntries(listings.map(p => [p.id, p]));
+
+  $('#main').innerHTML = `
+    <div class="page-head">
+      <div><h1>Marketplace</h1><p>Every active listing from agencies and owners. Your activity here powers your personal recommendations.</p></div>
+    </div>
+    <form class="market-filters" id="market-filters">
+      <input name="q" placeholder="🔍 Search city, address, title…" value="${esc(filters.q || '')}">
+      <input name="min_price" type="number" placeholder="Min $" value="${esc(filters.min_price || '')}" style="width:110px">
+      <input name="max_price" type="number" placeholder="Max $" value="${esc(filters.max_price || '')}" style="width:110px">
+      <select name="beds" style="width:110px">
+        <option value="">Any beds</option>
+        ${[1,2,3,4,5].map(n => `<option value="${n}" ${filters.beds == n ? 'selected' : ''}>${n}+ beds</option>`).join('')}
+      </select>
+      <select name="type" style="width:130px">
+        <option value="">Any type</option>
+        ${['House','Condo','Townhome','Land','Multi-family'].map(t =>
+          `<option ${filters.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    ${listings.length ? `<div class="prop-grid" id="market-grid">${listings.map(p => marketCard(p)).join('')}</div>`
+      : '<div class="empty"><div class="big">🛒</div>No listings match your search.</div>'}
+  `;
+
+  $('#market-filters').onsubmit = e => {
+    e.preventDefault();
+    renderMarket(Object.fromEntries(new FormData(e.target).entries()));
+  };
+  const grid = $('#market-grid');
+  if (grid) wireMarketCards(grid, byId);
+}
+
+function propertyDetailModal(p) {
+  // Real-time intent signals: record the view now, and dwell time on close.
+  api('/events', 'POST', { type: 'view_property', property_id: p.id }).catch(() => {});
+  const openedAt = Date.now();
+  let dwellSent = false;
+  const sendDwell = () => {
+    if (dwellSent) return;
+    dwellSent = true;
+    const seconds = Math.round((Date.now() - openedAt) / 1000);
+    if (seconds >= 2) api('/events', 'POST', { type: 'dwell', property_id: p.id, metadata: { seconds } }).catch(() => {});
+  };
+
+  openModal(`
+    <img src="${esc(p.image_url)}" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:10px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="margin:0">${esc(p.title)}</h2>
+      <span class="prop-price">${money(p.price)}</span>
+    </div>
+    <p class="prop-addr" style="margin:4px 0 10px">${esc(p.address)}, ${esc(p.city)}, ${esc(p.state)} ${esc(p.zip)}</p>
+    <div class="prop-meta" style="margin-bottom:12px">
+      <span>🛏 ${p.beds} beds</span><span>🛁 ${p.baths} baths</span>
+      <span>📐 ${Number(p.sqft).toLocaleString()} sqft</span><span>${esc(p.type)}</span>
+    </div>
+    ${p.open_house ? `<p style="color:var(--green);font-weight:700;margin-bottom:10px">📅 Open house: ${esc(p.open_house)}</p>` : ''}
+    <p style="font-size:14px;line-height:1.6;margin-bottom:12px">${esc(p.description)}</p>
+    ${p.features ? `<p style="font-size:13px;color:var(--muted);margin-bottom:14px"><b>Features:</b> ${esc(p.features)}</p>` : ''}
+    <p class="lister-line" style="margin-bottom:16px">Listed by <b>${esc(p.lister_company || p.lister_name || '')}</b></p>
+    <form id="inquiry-form">
+      <label>Send an inquiry
+        <textarea name="message" placeholder="Hi! I'm interested in this property. Is it still available?" required></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-close-btn">Close</button>
+        <button type="submit" class="btn btn-primary">📨 Send inquiry</button>
+      </div>
+    </form>
+  `);
+  const finish = () => { sendDwell(); closeModal(); };
+  $('#modal-close-btn').onclick = finish;
+  $('.modal-backdrop').addEventListener('click', e => {
+    if (e.target.classList.contains('modal-backdrop')) sendDwell();
+  });
+  $('#inquiry-form').onsubmit = async e => {
+    e.preventDefault();
+    try {
+      await api(`/market/${p.id}/inquire`, 'POST', { message: new FormData(e.target).get('message') });
+      toast('Inquiry sent! The lister will get back to you.', 'ok');
+      finish();
+    } catch (err) { toast(err.message, 'err'); }
+  };
+}
+
+/* ---------------- Favorites ---------------- */
+
+async function renderFavorites() {
+  const favs = await api('/favorites');
+  const byId = Object.fromEntries(favs.map(p => [p.id, p]));
+  $('#main').innerHTML = `
+    <div class="page-head">
+      <div><h1>Favorites</h1><p>Properties you've saved.</p></div>
+      <a class="btn btn-primary" href="#/market">🛒 Browse marketplace</a>
+    </div>
+    ${favs.length ? `<div class="prop-grid" id="fav-grid">${favs.map(p => marketCard(p)).join('')}</div>`
+      : '<div class="empty"><div class="big">❤️</div>Nothing saved yet — tap the heart on any listing.</div>'}
+  `;
+  const grid = $('#fav-grid');
+  if (grid) wireMarketCards(grid, byId, renderFavorites);
+}
+
+/* ---------------- Insights (live intent profile) ---------------- */
+
+function intentPanel(intent, title = 'Live intent profile') {
+  const i = intent;
+  const pred = i.predictions;
+  const maxSig = Math.max(...i.signals.map(s => s.weight), 1);
+  return `
+    <div class="intent-grid">
+      <div class="card gauge-wrap">
+        <h3 style="font-size:15px">${esc(title)}</h3>
+        <div class="gauge" style="background:conic-gradient(var(--brand) ${i.score * 3.6}deg, var(--line) 0deg)">
+          <div class="gauge-inner">
+            <span class="num temp-${i.temperature}">${i.score}</span>
+            <small>INTENT SCORE</small>
+          </div>
+        </div>
+        <p style="font-size:18px;font-weight:800" class="temp-${i.temperature}">
+          ${TEMP_ICON[i.temperature]} ${i.temperature.toUpperCase()}</p>
+        <p style="color:var(--muted);font-size:13px;margin-top:4px">
+          Intent: <b>${esc(i.classification)}</b> · confidence ${Math.round(i.confidence * 100)}%<br>
+          ${i.eventCount} signals in the last 30 days</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:12px">🔮 Predictions</h3>
+        <div class="pred-list">
+          <div class="pred"><div class="k">Predicted budget</div>
+            <div class="v">${pred.budget ? money(pred.budget.low) + ' – ' + money(pred.budget.high) : 'Gathering data…'}</div></div>
+          <div class="pred"><div class="k">Preferred areas</div>
+            <div class="v">${pred.preferredCities.length ? pred.preferredCities.map(esc).join(', ') : '—'}</div></div>
+          <div class="pred"><div class="k">Property types</div>
+            <div class="v">${pred.preferredTypes.length ? pred.preferredTypes.map(esc).join(', ') : '—'}</div></div>
+          <div class="pred"><div class="k">Predicted timeframe</div><div class="v">${esc(pred.timeframe)}</div></div>
+          <div class="pred"><div class="k">Conversion likelihood</div><div class="v">${pred.conversionLikelihood}%</div></div>
+          <div class="pred"><div class="k">Preferred beds</div><div class="v">${pred.preferredBeds ? pred.preferredBeds + '+' : '—'}</div></div>
+        </div>
+        <div class="nba">💡 <b>Next best action:</b> ${esc(pred.nextBestAction)}</div>
+        ${i.signals.length ? `
+          <h3 style="font-size:14px;margin:16px 0 6px">Top signals driving this score</h3>
+          ${i.signals.map(s => `
+            <div class="signal-row">
+              <span style="width:140px">${esc(SIGNAL_LABEL[s.type] || s.type)}</span>
+              <span class="signal-bar-track"><span class="signal-bar" style="width:${Math.round(s.weight / maxSig * 100)}%;display:block"></span></span>
+              <b>${s.weight}</b>
+            </div>`).join('')}` : ''}
+      </div>
+    </div>`;
+}
+
+async function renderInsights() {
+  const { intent, recommendations } = await api('/intent/me');
+  const byId = Object.fromEntries(recommendations.map(p => [p.id, p]));
+  $('#main').innerHTML = `
+    <div class="page-head">
+      <div><h1>My Insights</h1>
+      <p><span class="live-dot"></span>Analyzed in real time from your activity — every view, search, favorite and inquiry updates it instantly.</p></div>
+    </div>
+    ${intentPanel(intent)}
+    <h2 style="font-size:17px;margin-bottom:12px">🎯 Recommended for you</h2>
+    ${recommendations.length ? `<div class="prop-grid" id="rec-grid">
+        ${recommendations.map(p => marketCard(p, { match: p.match })).join('')}</div>`
+      : '<div class="empty"><div class="big">🎯</div>Browse the marketplace and recommendations will appear here.</div>'}
+  `;
+  const grid = $('#rec-grid');
+  if (grid) wireMarketCards(grid, byId);
+}
+
+/* ---------------- Live leads (agencies & owners) ---------------- */
+
+async function renderLeads() {
+  const [leads, inquiries] = await Promise.all([api('/leads'), api('/inquiries')]);
+
+  const leadRows = leads.map(l => `
+    <tr>
+      <td><strong>${esc(l.user.name)}</strong><br>
+        <small style="color:var(--muted)">${ROLE_META[l.user.role]?.icon || ''} ${esc(l.user.role)} · ${esc(l.user.email)}</small></td>
+      <td><span class="lead-temp">${TEMP_ICON[l.temperature]}</span>
+        <b class="temp-${l.temperature}">${l.score}</b> <small>${esc(l.temperature)}</small></td>
+      <td>${esc(l.classification)}</td>
+      <td>${l.predictions.budget ? money(l.predictions.budget.low) + '–' + money(l.predictions.budget.high) : '—'}</td>
+      <td>${l.predictions.conversionLikelihood}% · ${esc(l.predictions.timeframe)}</td>
+      <td><small>👁 ${l.engagement.views || 0} · ❤️ ${l.engagement.favorites || 0} · 📨 ${l.engagement.inquiries || 0}</small></td>
+      <td style="max-width:240px"><small>${esc(l.predictions.nextBestAction)}</small></td>
+    </tr>`).join('');
+
+  const inqRows = inquiries.received.map(i => `
+    <tr>
+      <td><strong>${esc(i.buyer_name)}</strong><br><small style="color:var(--muted)">${esc(i.buyer_email)}</small></td>
+      <td>${esc(i.property_title)}</td>
+      <td style="max-width:320px">${esc(i.message)}</td>
+      <td>${esc((i.created_at || '').slice(0, 16))}</td>
+    </tr>`).join('');
+
+  $('#main').innerHTML = `
+    <div class="page-head">
+      <div><h1>Live Leads</h1>
+      <p><span class="live-dot"></span>Real-time intent analysis of everyone engaging with your listings. Refreshes automatically.</p></div>
+    </div>
+    ${leads.length ? `
+      <table class="table" style="margin-bottom:26px">
+        <thead><tr><th>Lead</th><th>Intent score</th><th>Intent</th><th>Predicted budget</th>
+          <th>Conversion · timeframe</th><th>Engagement</th><th>Next best action</th></tr></thead>
+        <tbody>${leadRows}</tbody>
+      </table>`
+      : '<div class="empty" style="margin-bottom:26px"><div class="big">🔥</div>No leads yet — when buyers view, save or inquire about your listings they appear here with live intent scores.</div>'}
+    <h2 style="font-size:17px;margin-bottom:12px">📨 Inquiries received</h2>
+    ${inquiries.received.length ? `
+      <table class="table">
+        <thead><tr><th>From</th><th>Property</th><th>Message</th><th>When</th></tr></thead>
+        <tbody>${inqRows}</tbody>
+      </table>` : '<div class="empty">No inquiries yet.</div>'}
+  `;
+
+  // Live refresh while this view is open (route() clears the timer on navigation).
+  if (leadsTimer) clearInterval(leadsTimer);
+  leadsTimer = setInterval(() => {
+    if (currentRoute() !== 'leads') { clearInterval(leadsTimer); leadsTimer = null; return; }
+    renderLeads().catch(() => {});
+  }, 10000);
 }
 
 /* ---------------- Boot ---------------- */

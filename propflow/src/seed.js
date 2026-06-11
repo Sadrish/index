@@ -6,11 +6,17 @@ function seedIfEmpty() {
   const count = db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
   if (count > 0) return;
 
-  const userId = db.prepare(`
-    INSERT INTO users (name, email, password_hash, company, plan)
-    VALUES (?, ?, ?, ?, ?)
-  `).run('Demo Agent', 'demo@propflow.io', hashPassword('demo1234'), 'PropFlow Realty', 'pro')
+  const insertUser = db.prepare(`
+    INSERT INTO users (name, email, password_hash, company, role, plan)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `);
+  const userId = insertUser
+    .run('Demo Agent', 'demo@propflow.io', hashPassword('demo1234'), 'PropFlow Realty', 'agency', 'pro')
     .lastInsertRowid;
+  const ownerId = insertUser
+    .run('Olivia Owner', 'owner@propflow.io', hashPassword('demo1234'), '', 'owner', 'starter')
+    .lastInsertRowid;
+  insertUser.run('Ben Buyer', 'buyer@propflow.io', hashPassword('demo1234'), '', 'buyer', 'free');
 
   const insertProp = db.prepare(`
     INSERT INTO properties (user_id, title, address, city, state, zip, price, beds, baths,
@@ -43,6 +49,12 @@ function seedIfEmpty() {
     'Private dock, 120ft shoreline, Pool, Game room, 3-car garage',
     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80', '');
 
+  insertProp.run(ownerId, 'Sunny Family Home (For Sale By Owner)', '230 Bluebonnet Drive', 'Austin', 'TX', '78745',
+    529000, 3, 2, 1850, 'House', 'For Sale',
+    'For sale by owner! Bright single-story home with an updated kitchen, large backyard with covered deck, and a converted garage office. Quiet cul-de-sac near parks and top-rated schools.',
+    'Updated kitchen, Covered deck, Home office, Cul-de-sac',
+    'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80', '');
+
   const insertAcct = db.prepare(`
     INSERT INTO social_accounts (user_id, platform, handle, status, mode) VALUES (?, ?, ?, 'connected', 'demo')
   `);
@@ -50,7 +62,8 @@ function seedIfEmpty() {
   insertAcct.run(userId, 'instagram', 'propflow.realty');
   insertAcct.run(userId, 'twitter', 'propflowrealty');
 
-  console.log('[seed] demo workspace created (demo@propflow.io / demo1234)');
+  console.log('[seed] demo accounts created (password demo1234):');
+  console.log('  agency: demo@propflow.io | owner: owner@propflow.io | buyer: buyer@propflow.io');
 }
 
 module.exports = { seedIfEmpty };

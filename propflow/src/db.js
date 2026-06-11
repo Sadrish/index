@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
   email         TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   company       TEXT DEFAULT '',
+  role          TEXT DEFAULT 'agency',
   plan          TEXT DEFAULT 'pro',
   created_at    TEXT DEFAULT (datetime('now'))
 );
@@ -76,10 +77,45 @@ CREATE TABLE IF NOT EXISTS post_targets (
   posted_at    TEXT
 );
 
+CREATE TABLE IF NOT EXISTS events (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type        TEXT NOT NULL,
+  property_id INTEGER,
+  metadata    TEXT DEFAULT '{}',
+  created_at  TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS favorites (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  property_id INTEGER NOT NULL REFERENCES properties(id) ON DELETE CASCADE,
+  created_at  TEXT DEFAULT (datetime('now')),
+  UNIQUE(user_id, property_id)
+);
+
+CREATE TABLE IF NOT EXISTS inquiries (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  buyer_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  property_id INTEGER NOT NULL REFERENCES properties(id) ON DELETE CASCADE,
+  message     TEXT NOT NULL,
+  status      TEXT DEFAULT 'new',
+  created_at  TEXT DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_properties_user ON properties(user_id);
 CREATE INDEX IF NOT EXISTS idx_posts_user ON posts(user_id);
 CREATE INDEX IF NOT EXISTS idx_posts_sched ON posts(status, scheduled_at);
 CREATE INDEX IF NOT EXISTS idx_targets_post ON post_targets(post_id);
+CREATE INDEX IF NOT EXISTS idx_events_user ON events(user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_events_prop ON events(property_id);
+CREATE INDEX IF NOT EXISTS idx_inquiries_prop ON inquiries(property_id);
 `);
+
+// Migration for databases created before roles existed.
+const userCols = db.prepare("PRAGMA table_info(users)").all().map(c => c.name);
+if (!userCols.includes('role')) {
+  db.exec("ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'agency'");
+}
 
 module.exports = db;

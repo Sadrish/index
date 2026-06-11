@@ -14,15 +14,46 @@ npm start
 # open http://localhost:3000
 ```
 
-A demo workspace is seeded on first boot:
+Demo accounts for all three roles are seeded on first boot (password `demo1234`):
 
-> **Email:** `demo@propflow.io` · **Password:** `demo1234`
+| Role | Email | What they do |
+|---|---|---|
+| 🏢 Agency | `demo@propflow.io` | Lists many properties, automates social posting, works leads |
+| 🔑 Owner | `owner@propflow.io` | Sells their own property, sees who's interested in real time |
+| 🔍 Buyer | `buyer@propflow.io` | Browses the marketplace, favorites, inquires, gets recommendations |
 
-It comes with 4 sample properties, 3 connected social accounts and is ready
-to publish immediately.
+## Real-time intent engine 🧠
+
+Every interaction is captured as a behavioral event — property views, **dwell
+time** on a listing, searches (filtered searches score higher), favorites,
+inquiries, listing creation, social posting. A scoring engine computes each
+user's live intent profile on demand:
+
+- **Score (0–100) & temperature** (hot/warm/cool/cold) from weighted signals
+  with exponential recency decay (3-day half-life) — a favorite today matters
+  more than ten views last week.
+- **Classification**: buying / selling / marketing / browsing, from the
+  dominant behavior mix with the user's role as fallback.
+- **Predictions**: budget range (median of engaged listings, favorites and
+  inquiries weighted double), preferred areas/types/beds, purchase timeframe,
+  conversion likelihood, and a concrete *next best action* for the agent.
+- **Recommendations**: content-based matching of marketplace inventory
+  against the predicted profile, with a match %.
+- **Live Leads dashboard** (agencies & owners): everyone engaging with your
+  listings, ranked by live intent score, auto-refreshing — the moment a buyer
+  favorites your listing or sends an inquiry their score and next-best-action
+  update.
+
+Buyers see their own profile under **My Insights**, so the analysis is
+transparent.
 
 ## Features
 
+- **Three roles** — agencies (multi-listing + marketing suite), owners
+  (for-sale-by-owner + leads) and buyers (marketplace, favorites, inquiries,
+  personal insights), with role-aware navigation.
+- **Marketplace** — all active listings from every agency and owner, with
+  full-text and price/beds/type filtered search, favorites and inquiries.
 - **Multi-tenant auth** — signup/login with bcrypt-hashed passwords and
   httpOnly session cookies; every user gets an isolated workspace.
 - **Property management** — full CRUD for listings: price, beds/baths/sqft,
@@ -73,6 +104,7 @@ propflow/
 │   ├── routes.js        REST API (auth, properties, accounts, templates, posts)
 │   ├── templates.js     Template definitions + per-platform caption builders
 │   ├── social.js        Platform adapters + simultaneous publisher
+│   ├── intent.js        Real-time intent scoring, predictions, recommendations, leads
 │   ├── scheduler.js     Background job for scheduled posts
 │   └── seed.js          Demo workspace seeding
 └── public/              Single-page app (vanilla JS, no build step)
@@ -93,3 +125,10 @@ propflow/
 | `POST` | `/api/posts` | Publish now (parallel) or schedule |
 | `POST` | `/api/posts/:id/publish` | Retry failed targets |
 | `GET` | `/api/dashboard` | Workspace stats |
+| `GET` | `/api/market` | Browse/search all active listings (records intent signals) |
+| `POST` | `/api/market/:id/inquire` | Send an inquiry to the lister |
+| `GET/POST/DELETE` | `/api/favorites[/:propertyId]` | Saved properties |
+| `GET` | `/api/inquiries` | Inquiries received (your listings) and sent |
+| `POST` | `/api/events` | Behavioral signal ingestion (views, dwell time) |
+| `GET` | `/api/intent/me` | Your live intent profile + recommendations |
+| `GET` | `/api/leads` | Live leads with intent profiles (agency/owner) |
