@@ -1,0 +1,8 @@
+body { margin: 0; background: #FFF6EA; font-family: Nunito, sans-serif; color: #2E2A59; }
+    a { color: #FF6B5E; text-decoration: none; }
+    a:hover { color: #2E2A59; }
+    ::selection { background: #FFC53D; color: #2E2A59; }
+    @keyframes kk-bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
+    @keyframes kk-bob2 { 0%,100% { transform: translateY(-6px) rotate(5deg); } 50% { transform: translateY(8px) rotate(3deg); } }
+    @keyframes kk-bob3 { 0%,100% { transform: translateY(4px) rotate(-8deg); } 50% { transform: translateY(-8px) rotate(-11deg); } }
+    @keyframes kk-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
