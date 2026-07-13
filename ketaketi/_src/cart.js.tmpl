@@ -1,0 +1,144 @@
+// Ketaketi basket — small localStorage-based cart, progressive enhancement only.
+// Every page's content is plain server-rendered HTML; this script just adds
+// "add to basket" interactivity on top. Nothing here is required for a page
+// to be readable or indexable.
+(function () {
+  "use strict";
+  var CART_KEY = "ketaketi_cart";
+  var FREE_SHIP_THRESHOLD = __FREE_SHIP_THRESHOLD__;
+  var SHIP_COST = 150;
+  var ITEMS = __ITEMS_JSON__;
+
+  function npr(n) {
+    return "Rs. " + Math.round(n).toLocaleString("en-IN");
+  }
+
+  function readCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateBadge();
+  }
+
+  function updateBadge() {
+    var cart = readCart();
+    var count = Object.keys(cart).reduce(function (n, id) { return n + cart[id]; }, 0);
+    var badge = document.getElementById("basket-badge");
+    if (!badge) return;
+    if (count > 0) {
+      badge.textContent = String(count);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  window.addToCart = function (id, qty) {
+    qty = qty || 1;
+    var item = ITEMS[id];
+    if (!item) return;
+    var cart = readCart();
+    cart[id] = (cart[id] || 0) + qty;
+    writeCart(cart);
+    toast("Added " + item.name + " to your basket");
+  };
+
+  window.setQty = function (id, qty) {
+    var cart = readCart();
+    if (qty <= 0) delete cart[id];
+    else cart[id] = qty;
+    writeCart(cart);
+    renderCartPage();
+  };
+
+  function renderCartPage() {
+    var root = document.getElementById("cart-root");
+    if (!root) return;
+    var cart = readCart();
+    var ids = Object.keys(cart).filter(function (id) { return ITEMS[id]; });
+
+    if (ids.length === 0) {
+      root.innerHTML =
+        '<div class="cart-empty">' +
+        '<span class="cart-empty-icon">?</span>' +
+        "<h2>Your basket is feeling light</h2>" +
+        '<p class="page-lead" style="margin:0 0 26px">Nothing in here yet. The shelf is full of good ideas.</p>' +
+        '<a href="/" class="btn btn-primary hov-btn">Browse the shelf</a>' +
+        "</div>";
+      return;
+    }
+
+    var subtotal = 0;
+    var linesHtml = ids.map(function (id) {
+      var item = ITEMS[id];
+      var qty = cart[id];
+      var total = item.price * qty;
+      subtotal += total;
+      return (
+        '<div class="cart-line" data-id="' + id + '">' +
+        '<span class="cart-line-icon" style="background:' + item.bg + '">' + item.initial + "</span>" +
+        '<div class="cart-line-info"><div class="cart-line-name">' + item.name + '</div>' +
+        '<div class="cart-line-meta">' + item.catLabel + " &middot; ages " + item.ageLabel + "</div></div>" +
+        '<div class="qty-stepper">' +
+        '<button type="button" onclick="setQty(\'' + id + "', " + (qty - 1) + ')">&minus;</button>' +
+        '<span class="qty-val">' + qty + "</span>" +
+        '<button type="button" onclick="setQty(\'' + id + "', " + (qty + 1) + ')">+</button>' +
+        "</div>" +
+        '<span class="cart-line-total">' + npr(total) + "</span>" +
+        '<button type="button" class="cart-line-remove" onclick="setQty(\'' + id + "', 0)\">&#10005;</button>" +
+        "</div>"
+      );
+    }).join("");
+
+    var free = subtotal >= FREE_SHIP_THRESHOLD;
+    var shipCost = free ? 0 : SHIP_COST;
+    var shipLabel = free ? "Free!" : npr(shipCost);
+    var shipPct = Math.min(100, Math.round((subtotal / FREE_SHIP_THRESHOLD) * 100));
+    var shipHint = free
+      ? "You unlocked free shipping!"
+      : npr(FREE_SHIP_THRESHOLD - subtotal) + " away from free shipping";
+
+    root.innerHTML =
+      '<div class="cart-layout">' +
+      '<div class="cart-lines">' + linesHtml + "</div>" +
+      '<aside class="cart-summary">' +
+      "<h2>Order summary</h2>" +
+      '<div class="summary-row"><span>Subtotal</span><span>' + npr(subtotal) + "</span></div>" +
+      '<div class="summary-row"><span>Shipping</span><span>' + shipLabel + "</span></div>" +
+      '<div class="ship-bar"><div class="ship-bar-fill" style="width:' + shipPct + '%"></div></div>' +
+      '<div class="ship-hint">' + shipHint + "</div>" +
+      '<div class="summary-total"><span>Total</span><span>' + npr(subtotal + shipCost) + "</span></div>" +
+      '<button type="button" id="checkout-btn" class="btn btn-primary hov-btn" style="width:100%">Checkout</button>' +
+      '<p class="fine-print" style="text-align:center">All prices in NPR &middot; gift wrap included, always.</p>' +
+      "</aside>" +
+      "</div>";
+
+    var checkoutBtn = document.getElementById("checkout-btn");
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener("click", function () {
+        alert("This is a demo storefront — checkout is not wired up yet. Contact us to order!");
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    updateBadge();
+    renderCartPage();
+  });
+})();

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b-yak",
+    "name": "Yak & Momos Story Set",
+    "price": 2200,
+    "was": 2780,
+    "bg": "#FFC53D",
+    "contents": [
+      "\"The Yak Who Loved Momos\" storybook (bilingual)",
+      "Plush yak, the star of the story",
+      "Momo-themed coloring book",
+      "Sticker sheet (30+ stickers)",
+      "10 activity cards"
+    ]
+  },
+  {
+    "id": "b-tihar",
+    "name": "Festival Fun Box",
+    "price": 1950,
+    "was": 2450,
+    "bg": "#FF90C2",
+    "contents": [
+      "\"Tihar Lights\" storybook with QR audio",
+      "Plush crow, day one’s hero",
+      "Rangoli coloring & pattern book",
+      "Festival sticker sheet",
+      "Make-your-own paper lantern kit"
+    ]
+  },
+  {
+    "id": "b-sci",
+    "name": "Little Scientist Set",
+    "price": 2900,
+    "was": 3550,
+    "bg": "#6BC5F2",
+    "contents": [
+      "Kitchen Volcano Lab (12 experiments)",
+      "Plush red panda lab assistant",
+      "Science coloring & doodle book",
+      "Achievement sticker sheet",
+      "Experiment log activity cards"
+    ]
+  }
+]

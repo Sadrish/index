@@ -1,0 +1,512 @@
+[
+  {
+    "id": "yak",
+    "type": "book",
+    "cat": "nepali-book",
+    "name": "The Yak Who Loved Momos",
+    "price": 650,
+    "ageMin": 3,
+    "ageMax": 6,
+    "badge": "Bilingual",
+    "bg": "#FFC53D",
+    "accent": "#6BC5F2",
+    "blob": "50%",
+    "blurb": "A hungry yak treks from Mustang to Kathmandu chasing the perfect plate of momos. English and नेपाली side by side, with warm modern illustrations.",
+    "bullets": [
+      "Bilingual: English + Nepali on every page",
+      "QR code inside for audio narration in both languages",
+      "Sneaks in Nepali food words and place names"
+    ]
+  },
+  {
+    "id": "tihar",
+    "type": "book",
+    "cat": "nepali-book",
+    "name": "Tihar Lights",
+    "price": 550,
+    "ageMin": 3,
+    "ageMax": 8,
+    "badge": "QR audio",
+    "bg": "#FF90C2",
+    "accent": "#FFC53D",
+    "blob": "50%",
+    "blurb": "Five days, five stories: crows, dogs, cows, oxen and bhai tika. A festival book that explains why we celebrate, not just how.",
+    "bullets": [
+      "One short story per day of Tihar",
+      "QR audio narration by a Nepali storyteller",
+      "Rangoli patterns to trace on the endpapers"
+    ]
+  },
+  {
+    "id": "panda",
+    "type": "book",
+    "cat": "nepali-book",
+    "name": "Red Panda's Big Day",
+    "price": 600,
+    "ageMin": 0,
+    "ageMax": 5,
+    "badge": "Bilingual",
+    "bg": "#1FB6A6",
+    "accent": "#FF6B5E",
+    "blob": "50%",
+    "blurb": "A shy red panda in the Langtang forest works up the courage to make a friend. Nepali wildlife, big feelings, board-book tough.",
+    "bullets": [
+      "Chew-proof board pages for the youngest readers",
+      "Features real Himalayan wildlife",
+      "Bilingual text builds both vocabularies at once"
+    ]
+  },
+  {
+    "id": "akshara",
+    "type": "book",
+    "cat": "nepali-learning",
+    "name": "My First Nepali Alphabet: क to ज्ञ",
+    "price": 750,
+    "ageMin": 2,
+    "ageMax": 6,
+    "badge": "QR audio",
+    "bg": "#6BC5F2",
+    "accent": "#FFC53D",
+    "blob": "50%",
+    "blurb": "Every letter of the Nepali alphabet with a word, a picture and a QR code that says it out loud, so parents can teach it with confidence.",
+    "bullets": [
+      "All 36 consonants + vowels with pictures",
+      "QR audio for correct pronunciation of every letter",
+      "Trace-the-letter pages with wipe-clean coating"
+    ]
+  },
+  {
+    "id": "grandma",
+    "type": "book",
+    "cat": "nepali-book",
+    "name": "Dashain at Grandma's Village",
+    "price": 580,
+    "ageMin": 4,
+    "ageMax": 9,
+    "badge": "Bilingual",
+    "bg": "#FFC53D",
+    "accent": "#FF90C2",
+    "blob": "50%",
+    "blurb": "Kites, ping (bamboo swings), jamara and the long bus ride home. A Dashain story about family, told in both languages.",
+    "bullets": [
+      "Captures Dashain traditions kids actually experience",
+      "Bilingual with QR audio narration",
+      "Conversation prompts for parents on each spread"
+    ]
+  },
+  {
+    "id": "howwork",
+    "type": "book",
+    "cat": "learning-book",
+    "name": "How Does It Work? Machines Around Us",
+    "price": 850,
+    "ageMin": 5,
+    "ageMax": 10,
+    "badge": "Learning",
+    "bg": "#B79CED",
+    "accent": "#6BC5F2",
+    "blob": "50%",
+    "blurb": "Lift-the-flap answers to how planes fly, taps run and lifts climb. For kids who ask why about everything.",
+    "bullets": [
+      "30+ flaps to lift and peek under",
+      "Simple science in simple words",
+      "Survives enthusiastic flap-lifting"
+    ]
+  },
+  {
+    "id": "space",
+    "type": "book",
+    "cat": "learning-book",
+    "name": "Stars Over Sagarmatha: A First Space Book",
+    "price": 780,
+    "ageMin": 4,
+    "ageMax": 9,
+    "badge": "Learning",
+    "bg": "#2E2A59",
+    "accent": "#FFC53D",
+    "blob": "50%",
+    "blurb": "Planets, moon phases and the night sky as seen from the Himalaya. Big pictures, short facts, zero jargon.",
+    "bullets": [
+      "Night-sky maps you can use from your roof",
+      "One wow fact per page",
+      "Glow-in-the-dark star chart included"
+    ]
+  },
+  {
+    "id": "habits",
+    "type": "book",
+    "cat": "learning-book",
+    "name": "Little Steps: A Book of Good Habits",
+    "price": 600,
+    "ageMin": 2,
+    "ageMax": 6,
+    "badge": "Learning",
+    "bg": "#1FB6A6",
+    "accent": "#FF90C2",
+    "blob": "50%",
+    "blurb": "Brushing, sharing, tidying and saying sorry, told through small animals getting it slightly wrong first.",
+    "bullets": [
+      "One habit per story, five minutes each",
+      "Animals mess up first, so kids relax",
+      "Gentle, never preachy"
+    ]
+  },
+  {
+    "id": "colorwild",
+    "type": "book",
+    "cat": "coloring",
+    "name": "Himalayan Wildlife Coloring Book",
+    "price": 420,
+    "ageMin": 3,
+    "ageMax": 9,
+    "badge": "Coloring",
+    "bg": "#FF90C2",
+    "accent": "#1FB6A6",
+    "blob": "50%",
+    "blurb": "Forty animals from snow leopard to danphe, each with its name in both languages and one fun fact to color by.",
+    "bullets": [
+      "40 animals, thick no-bleed pages",
+      "Names in English + Nepali under each",
+      "Fact box turns coloring into learning"
+    ]
+  },
+  {
+    "id": "colorfest",
+    "type": "book",
+    "cat": "coloring",
+    "name": "My Festival Coloring Book",
+    "price": 450,
+    "ageMin": 3,
+    "ageMax": 9,
+    "badge": "Coloring",
+    "bg": "#FFC53D",
+    "accent": "#FF6B5E",
+    "blob": "50%",
+    "blurb": "Dashain kites, Tihar diyos, Holi colors and more. Color through the whole festival year.",
+    "bullets": [
+      "12 festivals across the year",
+      "Rangoli patterns from simple to tricky",
+      "Perforated pages, ready for the wall"
+    ]
+  },
+  {
+    "id": "blocks",
+    "type": "toy",
+    "cat": "nepali-learning",
+    "name": "Nepali Alphabet Blocks",
+    "price": 1450,
+    "ageMin": 1,
+    "ageMax": 5,
+    "badge": "Montessori",
+    "bg": "#1FB6A6",
+    "accent": "#FFF6EA",
+    "blob": "20% 20% 20% 20%",
+    "initial": "क",
+    "blurb": "Forty beechwood blocks with Devanagari letters, matching pictures and English transliteration. Stack a tower, spell a word, learn an alphabet.",
+    "bullets": [
+      "40 solid beechwood blocks, child-safe finish",
+      "Devanagari + picture + English on each block",
+      "Grows from stacking (age 1) to spelling (age 5)"
+    ]
+  },
+  {
+    "id": "numbers",
+    "type": "toy",
+    "cat": "nepali-learning",
+    "name": "१ to १०० Counting Board",
+    "price": 1250,
+    "ageMin": 3,
+    "ageMax": 7,
+    "badge": "Montessori",
+    "bg": "#FF90C2",
+    "accent": "#6BC5F2",
+    "blob": "20% 20% 20% 20%",
+    "initial": "१",
+    "blurb": "A wooden hundred-board with Nepali numerals on one side and English on the other. Flip, count, and pattern-hunt.",
+    "bullets": [
+      "Double-sided tiles: १२३ and 123",
+      "Montessori hundred-board method",
+      "Includes parent activity card with 10 games"
+    ]
+  },
+  {
+    "id": "volcano",
+    "type": "toy",
+    "cat": "science",
+    "name": "Kitchen Volcano Lab",
+    "price": 1850,
+    "ageMin": 6,
+    "ageMax": 12,
+    "badge": "STEM",
+    "bg": "#FF6B5E",
+    "accent": "#FFC53D",
+    "blob": "30% 70% 60% 40% / 50% 40% 60% 50%",
+    "initial": "🌋",
+    "blurb": "Twelve safe experiments using things from your kitchen: eruptions, invisible ink and dancing raisins. Comes with a lab journal to record results like a real scientist.",
+    "bullets": [
+      "12 experiments, all kitchen-safe ingredients",
+      "Lab journal teaches hypothesis → test → result",
+      "Nepali + English instruction cards"
+    ]
+  },
+  {
+    "id": "circuit",
+    "type": "toy",
+    "cat": "stem",
+    "name": "Snap Circuit Explorer Kit",
+    "price": 3200,
+    "ageMin": 8,
+    "ageMax": 12,
+    "badge": "STEM",
+    "bg": "#B79CED",
+    "accent": "#FFC53D",
+    "blob": "20% 20% 20% 20%",
+    "initial": "⚡",
+    "blurb": "Build a doorbell, a fan, a night lamp and 30 more real circuits with snap-together parts. No soldering, no fear.",
+    "bullets": [
+      "33 projects from easy to genuinely clever",
+      "Snap-together, safe, no tools needed",
+      "Manual explains the why, not just the how"
+    ]
+  },
+  {
+    "id": "robo",
+    "type": "toy",
+    "cat": "stem",
+    "name": "Robo-Riveters Build Kit",
+    "price": 3800,
+    "ageMin": 8,
+    "ageMax": 12,
+    "badge": "STEM",
+    "bg": "#6BC5F2",
+    "accent": "#FF6B5E",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🤖",
+    "blurb": "Build three real working robots with a screwdriver and stubbornness. Instructions included; patience not.",
+    "bullets": [
+      "142 pieces, three full robot builds",
+      "Real screws and a kid-sized driver included",
+      "Finished bots actually walk (slowly, adorably)"
+    ]
+  },
+  {
+    "id": "busy",
+    "type": "toy",
+    "cat": "montessori",
+    "name": "Busy Board: Little Hands Edition",
+    "price": 2400,
+    "ageMin": 1,
+    "ageMax": 4,
+    "badge": "Montessori",
+    "bg": "#FFC53D",
+    "accent": "#1FB6A6",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🔒",
+    "blurb": "Latches, zips, laces, switches and a working (silent!) doorbell on one handsome wooden board. Fine-motor practice disguised as fiddling.",
+    "bullets": [
+      "9 real-world fasteners and mechanisms",
+      "Builds fine-motor skills and independence",
+      "Smooth-sanded wood, rounded corners"
+    ]
+  },
+  {
+    "id": "mappuz",
+    "type": "toy",
+    "cat": "puzzle",
+    "name": "Nepal Map Puzzle",
+    "price": 1100,
+    "ageMin": 4,
+    "ageMax": 9,
+    "badge": "Puzzle",
+    "bg": "#1FB6A6",
+    "accent": "#FF90C2",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🗺",
+    "blurb": "All 7 provinces as chunky wooden pieces, with major peaks, rivers and animals illustrated underneath. Geography that fits together.",
+    "bullets": [
+      "7 province pieces + hidden picture layer beneath",
+      "Peaks, rivers and wildlife labelled in both languages",
+      "Thick pieces made for small hands"
+    ]
+  },
+  {
+    "id": "wildpuz",
+    "type": "toy",
+    "cat": "puzzle",
+    "name": "Himalayan Wildlife Puzzle (100 pc)",
+    "price": 950,
+    "ageMin": 6,
+    "ageMax": 12,
+    "badge": "Puzzle",
+    "bg": "#FF90C2",
+    "accent": "#6BC5F2",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🐆",
+    "blurb": "A 100-piece jigsaw of snow leopards, danphe, red pandas and one very hidden yeti. Spotting guide included.",
+    "bullets": [
+      "100 pieces, the right challenge for ages 6+",
+      "Spotting guide names every animal (find the yeti!)",
+      "Thick matte pieces, no glare"
+    ]
+  },
+  {
+    "id": "everest",
+    "type": "toy",
+    "cat": "action",
+    "name": "Everest Climber Action Figure",
+    "price": 1350,
+    "ageMin": 4,
+    "ageMax": 10,
+    "badge": "",
+    "bg": "#6BC5F2",
+    "accent": "#FFF6EA",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🧗",
+    "blurb": "A poseable mountain climber with rope, backpack and ice axe. Fifteen joints, endless expeditions across the sofa range.",
+    "bullets": [
+      "15 poseable joints hold any climbing pose",
+      "Rope, backpack and axe accessories included",
+      "Tough ABS body survives real falls"
+    ]
+  },
+  {
+    "id": "rescue",
+    "type": "toy",
+    "cat": "action",
+    "name": "Jungle Rescue Team (set of 4)",
+    "price": 1950,
+    "ageMin": 4,
+    "ageMax": 10,
+    "badge": "",
+    "bg": "#1FB6A6",
+    "accent": "#FFC53D",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🦺",
+    "blurb": "A vet, a ranger, a pilot and a rhino calf who needs all three. Four figures that turn animal rescue into pretend play.",
+    "bullets": [
+      "4 figures with swappable gear",
+      "Story card sets up the rescue mission",
+      "Pretend play builds language and empathy"
+    ]
+  },
+  {
+    "id": "shakti",
+    "type": "toy",
+    "cat": "action",
+    "name": "Shakti the Snow Leopard Guardian",
+    "price": 1550,
+    "ageMin": 5,
+    "ageMax": 12,
+    "badge": "",
+    "bg": "#B79CED",
+    "accent": "#FFF6EA",
+    "blob": "20% 20% 20% 20%",
+    "initial": "🐆",
+    "blurb": "A hero figure with a snow leopard companion and a mask that flips from girl to guardian. Made for big imaginations.",
+    "bullets": [
+      "Hero figure + snow leopard companion",
+      "Flip-mask for secret identity play",
+      "Comes with a mini origin comic"
+    ]
+  },
+  {
+    "id": "bus",
+    "type": "toy",
+    "cat": "vehicle",
+    "name": "Kathmandu City Bus",
+    "price": 1150,
+    "ageMin": 2,
+    "ageMax": 6,
+    "badge": "",
+    "bg": "#FFC53D",
+    "accent": "#1FB6A6",
+    "blob": "30% 30% 20% 20%",
+    "initial": "🚌",
+    "blurb": "A chunky wooden city bus with an opening roof and four passengers who actually fit inside. All aboard, doors closing.",
+    "bullets": [
+      "Opening roof, 4 peg passengers inside",
+      "Chunky wheels roll on any floor",
+      "Smooth-sanded wood, child-safe paint"
+    ]
+  },
+  {
+    "id": "digger",
+    "type": "toy",
+    "cat": "vehicle",
+    "name": "Construction Crew Set (3 vehicles)",
+    "price": 2350,
+    "ageMin": 3,
+    "ageMax": 8,
+    "badge": "",
+    "bg": "#FF6B5E",
+    "accent": "#FFC53D",
+    "blob": "30% 30% 20% 20%",
+    "initial": "🚜",
+    "blurb": "Digger, dump truck and crane with moving parts that really scoop, tip and lift. Sandbox approved.",
+    "bullets": [
+      "Working scoop, tipper and crane winch",
+      "No batteries, all muscle",
+      "Sandbox and bathtub safe"
+    ]
+  },
+  {
+    "id": "plane",
+    "type": "toy",
+    "cat": "vehicle",
+    "name": "Mountain Flight Plane",
+    "price": 1450,
+    "ageMin": 3,
+    "ageMax": 8,
+    "badge": "",
+    "bg": "#6BC5F2",
+    "accent": "#FF90C2",
+    "blob": "30% 30% 20% 20%",
+    "initial": "✈️",
+    "blurb": "A wooden twin-prop plane like the ones that fly to the mountains. Spinning propellers, opening door, one brave pilot.",
+    "bullets": [
+      "Propellers spin, cabin door opens",
+      "Pilot peg fits in the cockpit",
+      "Rounded wings, drop-tested"
+    ]
+  },
+  {
+    "id": "penny",
+    "type": "toy",
+    "cat": "fun",
+    "name": "Penny the Plush Red Panda",
+    "price": 850,
+    "ageMin": 0,
+    "ageMax": 6,
+    "badge": "",
+    "bg": "#FF6B5E",
+    "accent": "#FFC53D",
+    "blob": "50% 50% 40% 60% / 60% 60% 40% 40%",
+    "initial": "🧸",
+    "blurb": "The star of Red Panda's Big Day, soft and squashable with an ever-so-slightly worried face. Machine washable, emotionally durable.",
+    "bullets": [
+      "Matches the storybook character exactly",
+      "Survives the washing machine (tested 40+ times)",
+      "Kids love protecting her worried face"
+    ]
+  },
+  {
+    "id": "racer",
+    "type": "toy",
+    "cat": "fun",
+    "name": "Rainbow Racer",
+    "price": 780,
+    "ageMin": 3,
+    "ageMax": 6,
+    "badge": "",
+    "bg": "#6BC5F2",
+    "accent": "#FF6B5E",
+    "blob": "40% 40% 50% 50% / 40% 40% 60% 60%",
+    "initial": "🚗",
+    "blurb": "A palm-sized wooden car with a flywheel heart. Pull back, let go, chase it down the hallway.",
+    "bullets": [
+      "Pull-back flywheel, no batteries ever",
+      "Rounded edges, wall-friendly bumpers",
+      "Water-based, lick-tested-safe paint"
+    ]
+  }
+]
