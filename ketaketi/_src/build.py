@@ -17,7 +17,7 @@ SITE_URL = "https://www.ketaketi.com"  # placeholder — update once a real doma
 # wiped before a rebuild — OUT is `ketaketi/`, which also contains `_src/`
 # (this script) and other files a full `rmtree(OUT)` would destroy.
 GENERATED_TOP_LEVEL = [
-    "index.html", "books", "toys", "bundles", "box", "stories",
+    "index.html", "books", "toys", "bundles", "box", "stories", "friends",
     "about", "terms", "privacy", "refund", "shipping", "cart",
     "css", "js", "fonts", "sitemap.xml", "robots.txt",
 ]
@@ -26,6 +26,7 @@ products = json.load(open(f"{DATA_DIR}/products.json"))
 bundles = json.load(open(f"{DATA_DIR}/bundles.json"))
 info_pages = json.load(open(f"{DATA_DIR}/info.json"))
 stories = json.load(open(f"{DATA_DIR}/stories.json"))
+characters = json.load(open(f"{DATA_DIR}/characters.json"))
 
 FREE_SHIP_THRESHOLD = 3000
 BOX_PRICE = 2499
@@ -122,8 +123,9 @@ TOY_URL = lambda p: f"/toys/{PRODUCT_SLUGS[p['id']]}/"
 PRODUCT_URL = lambda p: BOOK_URL(p) if p["type"] == "book" else TOY_URL(p)
 BUNDLE_URL = lambda b: f"/bundles/{BUNDLE_SLUGS[b['id']]}/"
 STORY_URL = lambda s: f"/stories/{STORY_SLUGS[s['id']]}/"
+CHARACTER_URL = lambda c: f"/friends/{c['id']}/"
 
-print(f"{len(products)} products, {len(bundles)} bundles, {len(stories)} stories")
+print(f"{len(products)} products, {len(bundles)} bundles, {len(stories)} stories, {len(characters)} characters")
 
 # ---------------------------------------------------------------------------
 # HTML fragment helpers
@@ -133,9 +135,16 @@ def esc(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def crumbs(path_label, path_href):
-    return f'''<div class="crumbs"><a href="/" class="hov-link">Home</a><span>/</span>
-      <span class="crumb-current">{path_href}</span></div>'''
+def crumbs(*trail):
+    """trail: (label, href) tuples; pass href=None for the current (unlinked) page."""
+    parts = ['<a href="/" class="hov-link">Home</a>']
+    for label, href in trail:
+        parts.append('<span class="crumb-sep">/</span>')
+        if href:
+            parts.append(f'<a href="{href}" class="hov-link">{esc(label)}</a>')
+        else:
+            parts.append(f'<span class="crumb-current">{esc(label)}</span>')
+    return f'<nav class="crumbs" aria-label="Breadcrumb">{"".join(parts)}</nav>'
 
 
 def product_card(p, prefix_pages_up="../"):
@@ -226,25 +235,33 @@ def content_blocks(blocks):
 
 NAV_ITEMS = [
     ("/books/", "Books"), ("/toys/", "Toys"), ("/bundles/", "Bundles"),
-    ("/box/", "Ketaketi Box"), ("/stories/", "Stories"),
+    ("/box/", "Ketaketi Box"), ("/stories/", "Stories"), ("/friends/", "Friends"),
 ]
+
+# Icons lifted from the original Claude-generated artifact's topbar.
+SOCIAL_ICONS = {
+    "Facebook": '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg>',
+    "Instagram": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    "TikTok": '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.9v3.1c-1.5 0-2.8-.4-3.9-1.2v5.9c0 4-2.8 6.3-6 6.3-3 0-5.6-2.2-5.6-5.5 0-3.5 3-5.9 6.4-5.4v3.2c-1.6-.4-3.2.6-3.2 2.2 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.7-1.1 2.7-3.2V3h3.3z"/></svg>',
+    "YouTube": '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-2.2-.2-3.7-.5-4.6-.3-.8-.9-1.4-1.7-1.6C18.4 5.4 15.7 5.3 12 5.3s-6.4.1-7.8.5c-.8.2-1.4.8-1.7 1.6C2.2 8.3 2 9.8 2 12s.2 3.7.5 4.6c.3.8.9 1.4 1.7 1.6 1.4.4 4.1.5 7.8.5s6.4-.1 7.8-.5c.8-.2 1.4-.8 1.7-1.6.3-.9.5-2.4.5-4.6zM10 8.8l6 3.2-6 3.2V8.8z"/></svg>',
+}
 
 
 def header_html():
     nav = "".join(f'<a href="{href}" class="hov-link">{label}</a>' for href, label in NAV_ITEMS)
+    social = "".join(
+        f'<a href="#" title="{name}" aria-label="{name}">{svg}</a>' for name, svg in SOCIAL_ICONS.items()
+    )
     return f'''<div class="topbar">
     <span>Free shipping over Rs. {FREE_SHIP_THRESHOLD:,} across Nepal &nbsp;&middot;&nbsp; Gift wrap on every order</span>
-    <span class="social">
-      <a href="#" title="Facebook" aria-label="Facebook">f</a>
-      <a href="#" title="Instagram" aria-label="Instagram">ig</a>
-      <a href="#" title="TikTok" aria-label="TikTok">tt</a>
-      <a href="#" title="YouTube" aria-label="YouTube">yt</a>
-    </span>
+    <span class="social">{social}</span>
   </div>
   <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
     <a href="/" class="logo"><span class="logo-mark">क</span><span class="logo-word">ketaketi</span></a>
+    <label for="nav-toggle" class="nav-toggle-btn" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <a href="/cart/" class="btn btn-basket"><svg class="basket-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="btn-basket-label">Basket</span><span class="basket-badge" id="basket-badge" hidden>0</span></a>
     <nav class="nav">{nav}</nav>
-    <a href="/cart/" class="btn btn-basket">Basket<span class="basket-badge" id="basket-badge" hidden>0</span></a>
   </header>'''
 
 
@@ -267,6 +284,7 @@ def footer_html():
         <div>
           <span class="footer-h">Company</span>
           <a href="/about/" class="hov-link-gold">About us</a>
+          <a href="/friends/" class="hov-link-gold">Meet the friends</a>
           <a href="/shipping/" class="hov-link-gold">Shipping policy</a>
           <a href="/refund/" class="hov-link-gold">Refund policy</a>
         </div>
@@ -412,8 +430,9 @@ def build_books():
         url_for = lambda k: "/books/" if k == "all" else f"/books/{k}/"
         path = "/books/" if key == "all" else f"/books/{key}/"
         title = "Children's books" if key == "all" else d["label"]
+        crumb = crumbs(("Books", None)) if key == "all" else crumbs(("Books", "/books/"), (d["label"], None))
         content = f'''
-    {crumbs("books", "/books" if key == "all" else f"/books/{key}")}
+    {crumb}
     <h1 class="page-title">{esc(title)}</h1>
     <p class="page-lead">{esc(d["intro"])}</p>
     {chip_row(BOOK_CAT_DEFS, key, url_for)}
@@ -439,8 +458,9 @@ def build_toys():
         items = [p for p in products if p["type"] == "toy" and (key == "all" or p["cat"] == key)]
         url_for = lambda k: "/toys/" if k == "all" else f"/toys/{k}/"
         path = "/toys/" if key == "all" else f"/toys/{key}/"
+        crumb = crumbs(("Toys", None)) if key == "all" else crumbs(("Toys", "/toys/"), (d["label"], None))
         content = f'''
-    {crumbs("toys", "/toys" if key == "all" else f"/toys/{key}")}
+    {crumb}
     <h1 class="page-title">{esc(d["title"])}</h1>
     <p class="page-lead">{esc(d["intro"])}</p>
     {chip_row(TOY_CAT_DEFS, key, url_for)}
@@ -518,7 +538,7 @@ def build_product_detail(p):
 
 def build_bundles():
     content = f'''
-    {crumbs("bundles", "/bundles")}
+    {crumbs(("Bundles", None))}
     <h1 class="page-title">Story bundles</h1>
     <p class="page-lead">Don't just give a book. Give the whole experience. Each bundle is built around one story, so the reading, the playing and the coloring all connect.</p>
     <div class="info-card">
@@ -565,7 +585,7 @@ def build_bundles():
 
 def build_box():
     content = f'''
-    {crumbs("box", "/box")}
+    {crumbs(("Ketaketi Box", None))}
     <div class="hero">
       <div>
         <span class="eyebrow eyebrow-purple">Monthly subscription</span>
@@ -607,8 +627,9 @@ def build_stories():
         url_for = lambda k: "/stories/" if k == "all" else f"/stories/tag/{slugify(k, k)}/"
         path = "/stories/" if key == "all" else f"/stories/tag/{slugify(key, key)}/"
         title = "Stories" if key == "all" else d["label"]
+        crumb = crumbs(("Stories", None)) if key == "all" else crumbs(("Stories", "/stories/"), (d["label"], None))
         content = f'''
-    {crumbs("stories", "/stories")}
+    {crumb}
     <h1 class="page-title">{esc(title)}</h1>
     <p class="page-lead">Parent stories, play ideas and updates from the Ketaketi shelf.</p>
     {chip_row(STORY_TAG_DEFS, key, url_for)}
@@ -626,6 +647,54 @@ def build_stories():
     <div class="block-stack">{blocks}</div>
     '''
         page(STORY_URL(s), f"{s['title']} — ketaketi", s["excerpt"][:155], content, og_type="article")
+
+
+# ---------------------------------------------------------------------------
+# Friends (character mascots)
+# ---------------------------------------------------------------------------
+
+def friend_card(c):
+    return f'''<a class="card hov-card friend-card" href="{CHARACTER_URL(c)}">
+      <div class="card-thumb friend-thumb" style="background:{c['bg']}"><span class="friend-emoji">{c['emoji']}</span></div>
+      <div class="card-body">
+        <span class="card-kicker" style="color:var(--navy)">{esc(c['role'])}</span>
+        <h3 class="card-title">{esc(c['name'])} <span class="friend-species">{esc(c['species'])}</span></h3>
+      </div>
+    </a>'''
+
+
+def build_friends():
+    cards = "".join(friend_card(c) for c in characters)
+    content = f'''
+    {crumbs(("Friends", None))}
+    <h1 class="page-title">Meet the Ketaketi friends</h1>
+    <p class="page-lead">Seven friends who host every story, video and Ketaketi Box — say hello, then follow their adventures on social media.</p>
+    <div class="grid grid-friends">{cards}</div>
+    '''
+    page("/friends/", "Meet the friends — ketaketi", "Meet Bholu, Doko, Tiki, Keta, Lilo, Luna and Momo — the seven character friends behind Ketaketi.", content)
+
+    ids = [c["id"] for c in characters]
+    for i, c in enumerate(characters):
+        other = [characters[(i + j) % len(characters)] for j in (1, 2, 3)]
+        traits = "".join(f'<span class="tag" style="background:{c["bg"]}">{esc(t)}</span>' for t in c["traits"])
+        others_html = "".join(friend_card(o) for o in other)
+        content = f'''
+    <a href="/friends/" class="btn btn-back hov-btn-sm">&larr; All friends</a>
+    <div class="detail-grid">
+      <div class="detail-media friend-detail-media" style="background:{c['bg']}"><span class="friend-emoji large">{c['emoji']}</span></div>
+      <div>
+        <span class="badge-pill gold">{esc(c['role'])}</span>
+        <h1 class="page-title">{esc(c['name'])} <span class="friend-species">{esc(c['species'])}</span></h1>
+        <p class="page-lead">{esc(c['blurb'])}</p>
+        <div class="tag-row">{traits}</div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>More friends</h2>
+      <div class="grid grid-3">{others_html}</div>
+    </div>
+    '''
+        page(CHARACTER_URL(c), f"{c['name']} {c['species']} — ketaketi", c["blurb"][:155], content, og_type="profile")
 
 
 # ---------------------------------------------------------------------------
@@ -741,6 +810,7 @@ if __name__ == "__main__":
     build_bundles()
     build_box()
     build_stories()
+    build_friends()
     build_info()
     build_cart()
     build_assets()

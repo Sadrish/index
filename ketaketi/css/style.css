@@ -35,7 +35,7 @@ img { max-width: 100%; display: block; }
 .topbar .social { display: flex; gap: 10px; align-items: center; }
 .topbar .social a {
   width: 28px; height: 28px; background: var(--cream); border-radius: 8px;
-  display: grid; place-items: center; color: var(--navy); font-size: 11px; font-weight: 900;
+  display: grid; place-items: center; color: var(--navy); flex-shrink: 0;
 }
 .topbar .social a:hover { background: var(--gold); }
 
@@ -44,7 +44,7 @@ img { max-width: 100%; display: block; }
   border-bottom: 3px solid var(--navy); padding: 12px clamp(14px, 3vw, 28px);
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;
 }
-.logo { display: flex; align-items: center; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 12px; order: 1; }
 .logo-mark {
   width: 40px; height: 40px; background: var(--gold); border: 3px solid var(--navy);
   border-radius: 12px; box-shadow: 3px 3px 0 var(--navy); transform: rotate(-8deg);
@@ -53,7 +53,7 @@ img { max-width: 100%; display: block; }
 }
 .logo-mark.small { width: 34px; height: 34px; font-size: 20px; box-shadow: none; border-color: var(--cream); }
 .logo-word { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 28px; color: var(--navy); }
-.nav { display: flex; gap: 8px; flex: 1; justify-content: center; flex-wrap: wrap; }
+.nav { display: flex; gap: 8px; flex: 1; justify-content: center; flex-wrap: wrap; order: 2; }
 .nav a {
   font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: var(--navy);
   border: 3px solid transparent; border-radius: 999px; padding: 6px 18px;
@@ -64,8 +64,19 @@ img { max-width: 100%; display: block; }
   position: relative; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px;
   color: var(--navy); background: #fff; border: 3px solid var(--navy); border-radius: 999px;
   padding: 8px 22px; box-shadow: 4px 4px 0 var(--navy); transition: transform .15s, box-shadow .15s;
+  order: 3; display: inline-flex; align-items: center; gap: 8px;
 }
 .btn-basket:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy); }
+.basket-icon { flex-shrink: 0; }
+
+/* Hamburger toggle — CSS-only (checkbox hack), so the menu works with JS off too. */
+.nav-toggle-input { position: absolute; opacity: 0; pointer-events: none; }
+.nav-toggle-btn {
+  display: none; order: 2; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; cursor: pointer; border: 3px solid var(--navy); border-radius: 12px;
+  background: #fff; box-shadow: 3px 3px 0 var(--navy); flex-shrink: 0;
+}
+.nav-toggle-btn span { display: block; width: 20px; height: 3px; background: var(--navy); border-radius: 2px; margin: 0 auto; }
 .basket-badge {
   position: absolute; top: -12px; right: -10px; min-width: 26px; height: 26px; padding: 0 6px;
   background: var(--coral); color: #fff; border: 3px solid var(--navy); border-radius: 999px;
@@ -205,6 +216,14 @@ img { max-width: 100%; display: block; }
   font-weight: 700; font-size: 44px; color: var(--navy);
 }
 
+/* ---------- Friends ---------- */
+.grid-friends { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.friend-thumb { height: 160px; }
+.friend-emoji { font-size: 64px; line-height: 1; filter: drop-shadow(3px 4px 0 rgba(46, 42, 89, .35)); }
+.friend-emoji.large { font-size: 140px; }
+.friend-species { font-family: Fredoka, sans-serif; font-weight: 400; opacity: .7; font-size: .7em; }
+.friend-detail-media { min-height: 320px; }
+
 /* ---------- Bundles ---------- */
 .bundle-card {
   display: block; border: 3px solid var(--navy); border-radius: 24px; box-shadow: 8px 8px 0 rgba(0, 0, 0, .35);
@@ -235,6 +254,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Crumbs / page titles ---------- */
 .crumbs { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; color: var(--muted); margin-bottom: 18px; flex-wrap: wrap; }
+.crumb-sep { opacity: .5; }
 .crumb-current { background: #fff; border: 2.5px solid var(--navy); border-radius: 999px; padding: 3px 12px; color: var(--navy); }
 .page-title { font-size: clamp(36px, 4.5vw, 54px); line-height: 1.05; margin: 0 0 12px; }
 .page-lead { font-size: 18px; font-weight: 700; line-height: 1.6; color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
@@ -338,6 +358,38 @@ body[data-narrow] main > * { max-width: 820px; }
 .cart-empty { max-width: 520px; margin: 30px auto; background: #fff; border: 3px solid var(--navy); border-radius: 26px; box-shadow: 8px 8px 0 var(--navy); padding: 48px 36px; text-align: center; }
 .cart-empty-icon { display: inline-grid; place-items: center; width: 84px; height: 84px; background: var(--gold); border: 3px solid var(--navy); border-radius: 24px; transform: rotate(-8deg); font-family: Fredoka, sans-serif; font-weight: 700; font-size: 40px; margin-bottom: 20px; }
 
-@media (max-width: 640px) {
-  .nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .nav-toggle-btn { display: flex; }
+  .nav {
+    order: 4; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 6px;
+    max-height: 0; overflow: hidden; margin-top: 0; transition: max-height .25s ease, margin-top .25s ease;
+  }
+  .nav-toggle-input:checked ~ .nav { max-height: 480px; margin-top: 14px; }
+  .nav a { text-align: center; padding: 10px 18px; }
+  .btn-basket { order: 3; }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 8px 16px; font-size: 12.5px; gap: 10px; }
+  .site-header { padding: 10px 16px; gap: 10px; }
+  .logo-word { font-size: 22px; }
+  .btn-basket-label { display: none; }
+  .btn-basket { padding: 10px; }
+
+  .grid, .grid-3, .grid-friends { grid-template-columns: 1fr; gap: 22px; }
+  main > .section { padding-bottom: 56px; }
+  .section-dark { padding: 28px 16px; }
+
+  .hero, .box-teaser > div, .detail-grid, .cart-layout { gap: 32px; padding-top: 20px; }
+  .detail-media, .friend-detail-media { min-height: 260px; padding: 24px; }
+  .friend-emoji.large { font-size: 96px; }
+
+  .card-body { padding: 14px 16px 16px; }
+  .footer-grid { gap: 28px; }
+}
+
+@media (max-width: 380px) {
+  .topbar .social { gap: 6px; }
+  .topbar .social a { width: 26px; height: 26px; }
 }
