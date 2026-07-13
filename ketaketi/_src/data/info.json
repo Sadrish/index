@@ -1,0 +1,125 @@
+{
+  "about": {
+    "kicker": "Our story",
+    "title": "About Ketaketi",
+    "meta": "Kathmandu, Nepal · since 2024",
+    "blocks": [
+      {
+        "h": "Why we started",
+        "body": "Walk into most toy shops in Nepal and you’ll find shelves of plastic toys with nothing in Nepali and nothing about Nepal. We started Ketaketi because our kids deserved books where the festivals, mountains and animals looked like home, and toys that taught them something on the way."
+      },
+      {
+        "h": "What we believe",
+        "body": "Parents will happily invest in play if it genuinely helps a child learn. So every product on our shelf earns its place: it teaches the Nepali alphabet, builds STEM thinking, trains Montessori independence, or tells a story rooted in our culture. If it does none of those, we don’t stock it."
+      },
+      {
+        "h": "Bilingual by design",
+        "body": "Every Ketaketi-published book carries English and नेपाली side by side, and a QR code that narrates the story aloud in both languages, so children grow up strong in both, and parents who are shaky in one can still lead reading time."
+      },
+      {
+        "h": "From Nepal and beyond",
+        "body": "Our own books are written and illustrated by Nepali authors and artists. Our toys come from two places: local workshops here in Nepal, and trusted brands abroad. Every product, local or imported, is checked for safety and learning value before it reaches our shelf. When you buy from us, part of every rupee supports Nepal’s creative economy."
+      }
+    ]
+  },
+  "terms": {
+    "kicker": "Legal",
+    "title": "Terms & Conditions",
+    "meta": "Last updated: July 2026",
+    "blocks": [
+      {
+        "h": "1. Who we are",
+        "body": "Ketaketi Pvt. Ltd. (\"Ketaketi\", \"we\", \"us\") operates this website and sells children’s books, toys, bundles and subscription boxes within Nepal. By placing an order you agree to these terms."
+      },
+      {
+        "h": "2. Orders & payment",
+        "body": "All prices are listed in Nepali Rupees (NPR) and include applicable VAT. An order is confirmed once payment is received via eSewa, Khalti, mobile banking, card, or cash on delivery where available. We may decline or cancel orders affected by pricing errors or stock issues, with a full refund."
+      },
+      {
+        "h": "3. Subscription boxes",
+        "body": "The Ketaketi Box renews monthly on your billing date. You may skip a month or cancel anytime before your next billing date from your account or by contacting us. There is no cancellation fee. Boxes already billed will still be delivered."
+      },
+      {
+        "h": "4. Product safety & age guidance",
+        "body": "Age ranges shown on each product are guidance based on safety and developmental fit. Products for children under 3 are chosen to be free of small parts. Adult supervision is required for science experiment kits."
+      },
+      {
+        "h": "5. Intellectual property",
+        "body": "All book content, illustrations, characters, and site content are the property of Ketaketi or our licensed authors and artists, and may not be reproduced without permission."
+      },
+      {
+        "h": "6. Liability & disputes",
+        "body": "Our liability for any order is limited to the amount you paid for it. These terms are governed by the laws of Nepal; disputes fall under the jurisdiction of the courts of Kathmandu."
+      }
+    ]
+  },
+  "privacy": {
+    "kicker": "Legal",
+    "title": "Privacy Policy",
+    "meta": "Last updated: July 2026",
+    "blocks": [
+      {
+        "h": "What we collect",
+        "body": "Your name, delivery address, phone number and email when you order; your child’s age range if you subscribe to the Ketaketi Box (so we can match the box to their stage); and basic site analytics."
+      },
+      {
+        "h": "How we use it",
+        "body": "To deliver orders, personalise subscription boxes, answer support requests, and, only if you opt in, send you new-arrival updates. We never sell your data, and we never collect more about your child than the age range you give us."
+      },
+      {
+        "h": "Payments",
+        "body": "Payments are processed by eSewa, Khalti and our banking partners. We never see or store your full card or wallet credentials."
+      },
+      {
+        "h": "Storage & your rights",
+        "body": "Data is stored securely and kept only as long as needed for orders, warranty and legal requirements. You may ask us to show, correct or delete your data anytime at hello@ketaketi.com.np."
+      }
+    ]
+  },
+  "refund": {
+    "kicker": "Policy",
+    "title": "Refund Policy",
+    "meta": "Last updated: July 2026",
+    "blocks": [
+      {
+        "h": "7-day returns",
+        "body": "If a product arrives damaged, defective, or isn’t what you ordered, tell us within 7 days of delivery and we’ll replace it or refund you in full, including delivery charges. A quick photo of the issue speeds things up."
+      },
+      {
+        "h": "Changed your mind?",
+        "body": "Unopened items in original packaging can be returned within 7 days for a refund of the item price. Return delivery is on us within the Kathmandu Valley; outside the Valley we’ll split the courier cost with you."
+      },
+      {
+        "h": "What can’t be returned",
+        "body": "Opened science kits and plush toys (for hygiene) can’t be returned unless defective. Subscription boxes already delivered are not refundable, but you can cancel future months anytime."
+      },
+      {
+        "h": "How refunds are paid",
+        "body": "Refunds go back the way you paid (eSewa, Khalti, bank or card) within 5 working days of us receiving the return. Cash-on-delivery orders are refunded by bank transfer or wallet."
+      }
+    ]
+  },
+  "shipping": {
+    "kicker": "Policy",
+    "title": "Shipping Policy",
+    "meta": "Last updated: July 2026",
+    "blocks": [
+      {
+        "h": "Where we deliver",
+        "body": "Everywhere in Nepal. Kathmandu Valley orders arrive in 1–2 working days; major cities (Pokhara, Chitwan, Butwal, Biratnagar, Dharan) in 2–4 days; remote districts in 4–8 days via our courier partners."
+      },
+      {
+        "h": "Delivery charges",
+        "body": "Orders over Rs. 3,000 ship free anywhere in Nepal. Below that: Rs. 100 inside the Kathmandu Valley, Rs. 150–250 elsewhere depending on district, shown at checkout before you pay."
+      },
+      {
+        "h": "Subscription boxes",
+        "body": "Ketaketi Box deliveries always ship free, in the first week of every month. We’ll message you the day before it arrives."
+      },
+      {
+        "h": "Tracking & gift wrap",
+        "body": "Every order gets an SMS with tracking. Gift wrap is free on every order. Add a note at checkout and we’ll include a handwritten card."
+      }
+    ]
+  }
+}

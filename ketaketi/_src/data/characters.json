@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bholu",
+    "name": "Bholu",
+    "species": "the Elephant",
+    "emoji": "🐘",
+    "bg": "#B79CED",
+    "role": "The gentle leader",
+    "blurb": "The gentle leader of the Ketaketi crew — always first to say hello and last to leave a friend behind. Bholu wears the ketaketi cap everywhere, even to bed.",
+    "traits": ["Kind", "Patient", "A very good listener"]
+  },
+  {
+    "id": "doko",
+    "name": "Doko",
+    "species": "the Dino",
+    "emoji": "🦕",
+    "bg": "#1FB6A6",
+    "role": "The curious explorer",
+    "blurb": "A curious little dino who turns every walk into an expedition. Doko asks \"why?\" more than anyone else in the crew — and usually finds the answer.",
+    "traits": ["Curious", "Adventurous", "Loves digging up facts"]
+  },
+  {
+    "id": "tiki",
+    "name": "Tiki",
+    "species": "the Fox",
+    "emoji": "🦊",
+    "bg": "#FF6B5E",
+    "role": "The clever guide",
+    "blurb": "Quick, clever and endlessly resourceful. Tiki always has a trick — or a fun fact — up her sleeve, and knows a shortcut through every story.",
+    "traits": ["Clever", "Quick-witted", "Great with puzzles"]
+  },
+  {
+    "id": "keta",
+    "name": "Keta",
+    "species": "the Panda",
+    "emoji": "🐼",
+    "bg": "#FFC53D",
+    "role": "The heart of Ketaketi",
+    "blurb": "The heart of Ketaketi — warm, a little mischievous, and always ready to share. Keta is who most kids meet first, and who they remember longest.",
+    "traits": ["Warm", "Playful", "Always sharing"]
+  },
+  {
+    "id": "lilo",
+    "name": "Lilo",
+    "species": "the Lion",
+    "emoji": "🦁",
+    "bg": "#6BC5F2",
+    "role": "The bold cheerleader",
+    "blurb": "Bold and big-hearted, Lilo roars the loudest when it's time to celebrate a win, big or small. Every finished book gets a Lilo-sized cheer.",
+    "traits": ["Bold", "Encouraging", "Loud when it counts"]
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "species": "the Unicorn",
+    "emoji": "🦄",
+    "bg": "#FF90C2",
+    "role": "The dreamer",
+    "blurb": "Dreamy and kind, Luna sprinkles a little magic into every story and every bedtime. If a tale needs a happy ending, Luna's already writing it.",
+    "traits": ["Imaginative", "Kind", "A little bit magic"]
+  },
+  {
+    "id": "momo",
+    "name": "Momo",
+    "species": "the Monkey",
+    "emoji": "🐵",
+    "bg": "#B79CED",
+    "role": "The cheeky one",
+    "blurb": "Cheeky and endlessly energetic, Momo is the friend who turns learning into a game — usually one involving snacks. Named after everyone's favourite dumpling, naturally.",
+    "traits": ["Cheeky", "Energetic", "Snack enthusiast"]
+  }
+]

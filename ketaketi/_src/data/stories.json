@@ -1,0 +1,152 @@
+[
+  {
+    "id": "same-book",
+    "tag": "Parent stories",
+    "accent": "#FFC53D",
+    "title": "Why we read the same book 47 times",
+    "date": "June 2026",
+    "author": "Suman, dad of two, Lalitpur",
+    "excerpt": "A father on repetition, and why reading the same story again and again is a good sign.",
+    "blocks": [
+      {
+        "h": "The request",
+        "body": "Every night for two months, my daughter asked for The Yak Who Loved Momos. Not a different book. That book. By week three I could recite it with my eyes closed."
+      },
+      {
+        "h": "What I learned",
+        "body": "Repetition is how small children learn. Each read, she noticed something new: a word, a picture, a joke. Around read 30, she started \"reading\" it back to me from memory. That is pre-reading, and it matters."
+      },
+      {
+        "h": "Our tip",
+        "body": "Say yes to the repeat. Change your voice, let them finish sentences, ask what happens next. The 47th read is doing more work than the first."
+      }
+    ]
+  },
+  {
+    "id": "block-games",
+    "tag": "Play ideas",
+    "accent": "#1FB6A6",
+    "title": "5 games to play with alphabet blocks",
+    "date": "June 2026",
+    "author": "The Ketaketi team",
+    "excerpt": "One set of Nepali alphabet blocks, five games, ages 1 to 5.",
+    "blocks": [
+      {
+        "h": "1. Tower and crash (age 1+)",
+        "body": "Stack, count out loud in Nepali, crash. The crash is the point. Numbers sneak in for free."
+      },
+      {
+        "h": "2. Letter hunt (age 2+)",
+        "body": "Hide five blocks around the room. Call out a letter sound and let them hunt. Start with the letters in their name."
+      },
+      {
+        "h": "3. Match the picture (age 3+)",
+        "body": "Line up three blocks, say a word, and ask which block it starts with. Keep it to three choices so wins come fast."
+      },
+      {
+        "h": "4. Name builder (age 4+)",
+        "body": "Spell their name together, then a pet, then momo. Words they love come first, spelling rules come later."
+      },
+      {
+        "h": "5. Shop keeper (age 5)",
+        "body": "They run a block shop, you buy letters. Every purchase must be named in both languages. Sneaky, effective, fun."
+      }
+    ]
+  },
+  {
+    "id": "dashain-collection",
+    "tag": "Updates",
+    "accent": "#FF90C2",
+    "title": "New for Dashain: our 2026 collection",
+    "date": "May 2026",
+    "author": "The Ketaketi team",
+    "excerpt": "Two new books, a kite kit and festival bundles, shipping now.",
+    "blocks": [
+      {
+        "h": "What is new",
+        "body": "Dashain at Grandma’s Village joins the shelf with a new companion coloring book. We also added a build-your-own kite kit and a Festival Fun bundle."
+      },
+      {
+        "h": "Order early",
+        "body": "Festival weeks are our busiest. Order before Ghatasthapana to be safe for gift-giving, especially outside the Kathmandu Valley."
+      },
+      {
+        "h": "Gift wrap",
+        "body": "As always, gift wrap is free. Add a note at checkout and we will include a handwritten card."
+      }
+    ]
+  },
+  {
+    "id": "qr-audio",
+    "tag": "Updates",
+    "accent": "#6BC5F2",
+    "title": "How QR audio narration works",
+    "date": "April 2026",
+    "author": "The Ketaketi team",
+    "excerpt": "What happens when you scan the code inside our books.",
+    "blocks": [
+      {
+        "h": "Scan and listen",
+        "body": "Inside the cover of every QR audio book is a code. Scan it with any phone and the story plays aloud, read by a Nepali storyteller, in Nepali or English."
+      },
+      {
+        "h": "Why we added it",
+        "body": "Two reasons. Children can enjoy the story on their own before they can read. And parents who are stronger in one language can still lead reading time in the other."
+      },
+      {
+        "h": "No app needed",
+        "body": "It opens in the browser. No download, no account, and it works on slow connections. Once played, the audio saves for offline listening."
+      }
+    ]
+  },
+  {
+    "id": "pokhara",
+    "tag": "Parent stories",
+    "accent": "#B79CED",
+    "title": "A Ketaketi Box in Pokhara",
+    "date": "April 2026",
+    "author": "Anita, mom of two, Pokhara",
+    "excerpt": "One family, six boxes, and a daughter who now reads to her little brother.",
+    "blocks": [
+      {
+        "h": "The first box",
+        "body": "We subscribed when my daughter turned four. The first box had a red panda book, a counting board and activity sheets. She did not put the board down for a week."
+      },
+      {
+        "h": "Six months later",
+        "body": "The best change is not the toys. It is the habit. The box arrives, we open it together, and reading time became something she asks for. Now she \"reads\" the old books to her baby brother."
+      },
+      {
+        "h": "For other parents",
+        "body": "The parent guide is the underrated part. It gives you the words: what to ask, what to point at, when to just let them play."
+      }
+    ]
+  },
+  {
+    "id": "bilingual",
+    "tag": "Play ideas",
+    "accent": "#FF6B5E",
+    "title": "Raising bilingual readers: what works",
+    "date": "March 2026",
+    "author": "The Ketaketi team",
+    "excerpt": "Simple habits that help kids grow strong in Nepali and English.",
+    "blocks": [
+      {
+        "h": "One story, two languages",
+        "body": "Read the same page in Nepali one night and English the next. Bilingual books make this easy because both texts sit side by side."
+      },
+      {
+        "h": "Let audio help",
+        "body": "If your own Nepali or English is rusty, let the QR narration lead and read along. Kids do not need perfect. They need together."
+      },
+      {
+        "h": "Keep both fun",
+        "body": "Never turn one language into homework and the other into fun. Songs, jokes and food words are the fastest doors into any language."
+      },
+      {
+        "h": "Be patient with mixing",
+        "body": "Mixing languages in one sentence is normal and healthy. It sorts itself out. Just keep reading."
+      }
+    ]
+  }
+]
