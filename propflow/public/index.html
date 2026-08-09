@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropFlow — Real Estate Social Automation</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+</head>
+<body>
+  <!-- Auth screen -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-logo">🏡 <span>Prop<b>Flow</b></span></div>
+      <p class="auth-tagline">List once. Post everywhere.</p>
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Sign in</button>
+        <button id="tab-signup" class="auth-tab">Create account</button>
+      </div>
+      <form id="login-form" class="auth-form">
+        <label>Email <input type="email" name="email" required value="demo@propflow.io"></label>
+        <label>Password <input type="password" name="password" required value="demo1234"></label>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        <p class="auth-hint">Demo account: <code>demo@propflow.io</code> / <code>demo1234</code></p>
+      </form>
+      <form id="signup-form" class="auth-form hidden">
+        <label>I am a…</label>
+        <div class="role-picker" id="role-picker">
+          <div class="role-opt selected" data-role="buyer">🔍<b>Buyer</b><small>Find a home</small></div>
+          <div class="role-opt" data-role="owner">🔑<b>Owner</b><small>Sell my property</small></div>
+          <div class="role-opt" data-role="agency">🏢<b>Agency</b><small>List &amp; market many</small></div>
+        </div>
+        <input type="hidden" name="role" value="buyer" id="role-input">
+        <label>Full name <input type="text" name="name" required placeholder="Jane Agent"></label>
+        <label>Brokerage / company <input type="text" name="company" placeholder="Acme Realty"></label>
+        <label>Email <input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password <input type="password" name="password" required minlength="8" placeholder="8+ characters"></label>
+        <button type="submit" class="btn btn-primary btn-block">Create my workspace</button>
+      </form>
+      <p id="auth-error" class="auth-error hidden"></p>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-logo">🏡 <span>Prop<b>Flow</b></span></div>
+      <nav class="sidebar-nav">
+        <a href="#/dashboard" data-route="dashboard" data-roles="agency,owner">📊 Dashboard</a>
+        <a href="#/properties" data-route="properties" data-roles="agency,owner">🏠 Properties</a>
+        <a href="#/composer" data-route="composer" data-roles="agency,owner">🚀 Post Composer</a>
+        <a href="#/templates" data-route="templates" data-roles="agency,owner">🎨 Templates</a>
+        <a href="#/accounts" data-route="accounts" data-roles="agency,owner">🔗 Social Accounts</a>
+        <a href="#/posts" data-route="posts" data-roles="agency,owner">🕓 Post History</a>
+        <a href="#/market" data-route="market" data-roles="agency,owner,buyer">🛒 Marketplace</a>
+        <a href="#/favorites" data-route="favorites" data-roles="buyer">❤️ Favorites</a>
+        <a href="#/insights" data-route="insights" data-roles="agency,owner,buyer">🧠 My Insights</a>
+        <a href="#/leads" data-route="leads" data-roles="agency,owner">🔥 Live Leads</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="user-chip" class="user-chip"></div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Sign out</button>
+      </div>
+    </aside>
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
